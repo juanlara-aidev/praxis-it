@@ -53,7 +53,7 @@ Quando finisce, ricarica la finestra: `Cmd/Ctrl+Shift+P` → **Ricarica la fines
 
 ## Come si aggiorna
 
-Aggiornare è **eseguire lo stesso comando un'altra volta**. Oppure premi il pulsante **Aggiorna** nella barra laterale di Praxis: apre un terminale con il comando già pronto. Niente di più.
+Aggiornare è **eseguire lo stesso comando un'altra volta**. Oppure premi il pulsante **Aggiorna** nella barra laterale di Praxis: apre un terminale con il comando già pronto. Se hai più finestre aperte (per esempio una con il tuo account e una con un profilo), ricaricale tutte così usano la stessa versione: se la tua finestra principale non mostra Praxis Control, ricaricala.
 
 ---
 
@@ -63,7 +63,7 @@ Se lavori per più clienti e ognuno ha il suo account di Claude o di Codex, un *
 
 Se non crei nessun profilo, non cambia nulla: Praxis si vede e funziona come sempre, con il tuo account di sempre (compare come **Predefinito**).
 
-Un profilo cliente usa l’account IA del cliente, ma **non i suoi connettori né le sue app** (Gmail, Drive, Calendar, Notion… del suo Claude o del suo ChatGPT). Non vengono caricati dentro il suo profilo, così non vedi né tocchi cose sue per sbaglio. I connettori del tuo account restano nel tuo profilo predefinito.
+Un profilo cliente usa l’account IA del cliente, ma **non i suoi connettori né le sue app** (Gmail, Drive, Calendar, Notion… del suo Claude o del suo ChatGPT), e non attiva il controllo remoto all’avvio. Non vengono caricati dentro il suo profilo, così non vedi né tocchi cose sue per sbaglio. I connettori del tuo account restano nel tuo profilo predefinito.
 
 ### Come creare un profilo
 
@@ -92,18 +92,29 @@ Dentro il pulsante del profilo scegli **Usa sempre in questo progetto**. Da quel
 
 Clic sul pulsante del profilo in alto, clic sul profilo che vuoi usare. Il pannello mostra l’email e il piano di ogni account, e le barre di utilizzo sono quelle dell’account che hai scelto.
 
+### Come aprire un profilo nella sua finestra
+
+Se vuoi tenere due account aperti contemporaneamente (per esempio il tuo account in una finestra e quello di un cliente in un’altra) oppure usare il pannello ufficiale di Claude su Windows con l’account di un profilo:
+
+1. Apri il pulsante del profilo in alto nel pannello (oppure **Account IA…** nel menu **⋯**).
+2. Scegli **Apri un profilo in un’altra finestra…** e seleziona il profilo.
+
+Praxis apre una nuova finestra del tuo editor con la cartella attuale, il tuo tema, le tue scorciatoie da tastiera e il tuo accesso a Praxis già attivo, senza chiederti di rientrare dal browser.
+
+Quella finestra resta dedicata sempre a quel profilo: il pannello ufficiale di Claude, i nuovi terminali, gli agenti e le barre di utilizzo usano quell’account, anche se tieni la stessa cartella aperta contemporaneamente nella tua finestra principale. Se da quella finestra scegli un altro account (o **Predefinito**), si apre nella sua finestra senza mescolare nulla. Se esci da Praxis lì, esci solo da quella finestra (per uscire da tutte le finestre, fallo dalla tua finestra principale). Se riaprendo una finestra di profilo una chat che era già aperta non mostra Praxis Control, apri una nuova chat.
+
 ### Cosa copre e cosa no
 
-Un profilo copre tutto ciò che Praxis avvia per te: Claude e Codex dal pannello, i sub-agenti (gli aiutanti che lavorano per te), GLM e DeepSeek, il pannello ufficiale di Claude Code (tranne su Windows, vedi sotto) e i terminali nuovi che apri in quel progetto (i terminali sono le finestre dove si scrivono i comandi).
+Un profilo copre tutto ciò che Praxis avvia per te: Claude e Codex dal pannello, i sub-agenti (gli aiutanti che lavorano per te), GLM e DeepSeek, il pannello ufficiale di Claude Code (tranne nella finestra principale su Windows, vedi sotto) e i terminali nuovi che apri in quel progetto (i terminali sono le finestre dove si scrivono i comandi).
 
 Quello che **non** copre:
 
-- **L’estensione di Codex per VS Code.** È di un’altra azienda e Praxis non può cambiarle l’account. Continua a usare il tuo account di sempre.
-- **Il pannello ufficiale di Claude su Windows.** Lì usa sempre il tuo account predefinito, perché Windows non permette a Praxis di cambiargli l’account. Il terminale e gli agenti di Praxis usano invece il profilo. Su Mac, Linux e WSL il pannello ufficiale usa il profilo.
+- **L’estensione di Codex per VS Code nella finestra principale.** È di un’altra azienda e Praxis non può cambiarle l’account lì. Continua a usare il tuo account di sempre (se invece apri il profilo nella sua finestra, quella finestra parte con l’account del profilo).
+- **Il pannello ufficiale di Claude nella finestra principale su Windows.** In quella finestra principale usa sempre il tuo account predefinito, perché Windows non permette di cambiargli l’account sul posto (i nuovi terminali e gli agenti di Praxis usano invece il profilo). Per usare il pannello ufficiale di Claude su Windows con l’account di un profilo, aprilo con **Apri un profilo in un’altra finestra…**. Su Mac, Linux e WSL il pannello ufficiale cambia account anche nella stessa finestra.
 - **I terminali che erano già aperti.** Chiudili e aprine uno nuovo dopo aver cambiato profilo.
 - **La barra di utilizzo di Codex con un account di profilo.** Compare solo quando Codex risponde in quel momento. Se non risponde, vedi che è connesso, senza barre.
 
-> 💡 Se su Windows una modifica fatta dentro un profilo non arriva al tuo account di sempre, è normale: lì alcuni file vengono copiati invece di essere condivisi. Le modifiche vanno dal tuo account di sempre verso il profilo, non il contrario.
+> 💡 Se una modifica alle impostazioni di Claude o di Codex fatta dentro un profilo non arriva al tuo account di sempre, è normale: le nuove modifiche del tuo account principale arrivano al profilo conservando quello che hai regolato dentro il profilo (senza copiare le tue chiavi e mantenendo sempre il controllo remoto spento), ma non vanno mai dal profilo verso il tuo account principale.
 
 ### Se qualcosa non va
 
